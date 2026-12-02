@@ -1,94 +1,47 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta content="width=device-width,initial-scale=1" name="viewport"/><meta charset="utf-8"/><link href="../assets/style.css" rel="stylesheet"/><title>Compare Calculated Solutions | Cape Pack Cloud</title><style>
-.quiz-intro{margin-top:4px;color:var(--muted)}
-.quiz-grid{display:grid;gap:15px;margin:13px 0 22px}
-.quiz-card{border:1px solid var(--edge);border-radius:12px;padding:18px;background:#fff}
-.quiz-card fieldset{border:0;padding:0;margin:0;min-width:0}
-.quiz-card legend{font-size:16px;font-weight:750;line-height:1.4;margin-bottom:4px}
-.quiz-card .q-instruction{font-size:13px;color:var(--muted);margin:4px 0 12px}
-.quiz-option{display:flex;gap:10px;align-items:flex-start;border:1px solid #BAC5CD;border-radius:9px;padding:10px 12px;margin:8px 0;cursor:pointer;font-weight:500}
-.quiz-option:hover{background:#F3F6FA}
-.quiz-option:has(input:checked){background:#E5ECFF;border-color:var(--blue)}
-.quiz-option input{accent-color:var(--blue);margin:4px 0 0;min-width:16px;min-height:16px}
-.quiz-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
-.quiz-feedback{margin-top:12px;padding:11px 14px;border-left:4px solid var(--blue);background:#F2F5FF;border-radius:6px}
-.quiz-feedback.correct{border-left-color:#63830a;background:#F2F6E5}
-.quiz-feedback.incorrect{border-left-color:#B45D1A;background:#FFF4EC}
-.quiz-feedback[hidden]{display:none}
-.quiz-summary{margin:12px 0 20px;font-weight:700}
-@media(max-width:650px){.quiz-card{padding:13px}}
-</style></head><body><main class="shell"><div class="eyebrow">Interactive solution comparison</div><h1 class="page-title">Compare Calculated Solutions</h1><p class="lead">Explore the four recorded results and use the numbers as evidence, not as a substitute for reviewing physical loadability.</p><div aria-label="Select a calculated solution" class="controls"><button id="c-column" onclick="pick('column')">Column</button><button id="c-layer1" onclick="pick('layer1')">Layer · Solution 1</button><button id="c-layer2" onclick="pick('layer2')">Layer · Solution 2</button><button id="c-adjusted" onclick="pick('adjusted')">Layer · Adjusted</button></div><div class="panel"><h2 aria-live="polite" class="card-title" id="chosen-title"></h2><div class="kpi-grid"><div class="kpi"><span>Cases</span><strong id="cases"></strong></div><div class="kpi"><span>Area used</span><strong id="area"></strong></div><div class="kpi"><span>Cube used</span><strong id="cube"></strong></div><div class="kpi"><span>Complete load height</span><strong id="height"></strong></div></div><div class="row"><div class="panel flex soft"><h3 class="card-title">Measurements</h3><p><strong>Product dimensions:</strong> <span id="prod"></span></p><p><strong>Complete load dimensions:</strong> <span id="complete"></span></p><p><strong>Reported gross weight:</strong> <span id="gross"></span></p></div><div class="panel flex soft"><h3 class="card-title">How to interpret this result</h3><p aria-live="polite" id="description"></p></div></div></div><h2 class="section-title">Compare area utilization</h2><div class="panel"><div id="bars"></div><p class="footnote">The area percentages shown are the outputs reported in the recorded analysis. They are not safety ratings.</p></div><h2 class="section-title">All recorded solutions</h2><div class="panel table-scroll"><table><caption class="sr-only">Four recorded mixed-product calculation results</caption><thead><tr><th scope="col">Result</th><th scope="col">Cases</th><th scope="col">Area used</th><th scope="col">Cube used</th><th scope="col">Height</th><th scope="col">Gross</th></tr></thead><tbody id="solution-tbody"></tbody></table></div><section aria-labelledby="quiz-heading" id="evaluate-differences">
-<h2 class="section-title" id="quiz-heading">Evaluate the Differences</h2>
-<p class="quiz-intro">Use the results above to answer these four questions. Choose your answer, then select <strong>Check answer</strong> to receive feedback. You can retry any question.</p>
-<div class="quiz-grid">
-<section class="quiz-card" data-correct="layer2" data-quiz="q1">
-<fieldset><legend>1. Which arrangement is the shortest?</legend>
-<p class="q-instruction">Select one answer.</p>
-<label class="quiz-option"><input name="q1" type="radio" value="column"/> Column Algorithm</label>
-<label class="quiz-option"><input name="q1" type="radio" value="layer1"/> Layer Algorithm, Solution 1</label>
-<label class="quiz-option"><input name="q1" type="radio" value="layer2"/> Layer Algorithm, Solution 2</label>
-<label class="quiz-option"><input name="q1" type="radio" value="adjusted"/> Layer Algorithm, Adjusted Settings</label></fieldset>
-<div class="quiz-actions"><button class="button-primary" data-check="" type="button">Check answer</button><button data-retry="" type="button">Try again</button></div><div aria-live="polite" class="quiz-feedback" hidden="" role="status"></div>
-</section>
-<section class="quiz-card" data-correct="column,layer1,adjusted" data-quiz="q2">
-<fieldset><legend>2. Which arrangements contain the same number of cases?</legend>
-<p class="q-instruction">Select all that apply.</p>
-<label class="quiz-option"><input name="q2" type="checkbox" value="column"/> Column Algorithm</label>
-<label class="quiz-option"><input name="q2" type="checkbox" value="layer1"/> Layer Algorithm, Solution 1</label>
-<label class="quiz-option"><input name="q2" type="checkbox" value="layer2"/> Layer Algorithm, Solution 2</label>
-<label class="quiz-option"><input name="q2" type="checkbox" value="adjusted"/> Layer Algorithm, Adjusted Settings</label></fieldset>
-<div class="quiz-actions"><button class="button-primary" data-check="" type="button">Check answer</button><button data-retry="" type="button">Try again</button></div><div aria-live="polite" class="quiz-feedback" hidden="" role="status"></div>
-</section>
-<section class="quiz-card" data-correct="adjusted" data-quiz="q3">
-<fieldset><legend>3. Which arrangement has the greatest reported area utilization?</legend>
-<p class="q-instruction">Select one answer.</p>
-<label class="quiz-option"><input name="q3" type="radio" value="column"/> Column Algorithm</label>
-<label class="quiz-option"><input name="q3" type="radio" value="layer1"/> Layer Algorithm, Solution 1</label>
-<label class="quiz-option"><input name="q3" type="radio" value="layer2"/> Layer Algorithm, Solution 2</label>
-<label class="quiz-option"><input name="q3" type="radio" value="adjusted"/> Layer Algorithm, Adjusted Settings</label></fieldset>
-<div class="quiz-actions"><button class="button-primary" data-check="" type="button">Check answer</button><button data-retry="" type="button">Try again</button></div><div aria-live="polite" class="quiz-feedback" hidden="" role="status"></div>
-</section>
-<section class="quiz-card" data-correct="support,handling,repeatable,requirements" data-quiz="q4">
-<fieldset><legend>4. What should be reviewed before selecting a load for real-world use?</legend>
-<p class="q-instruction">Select all that apply.</p>
-<label class="quiz-option"><input name="q4" type="checkbox" value="support"/> Package support and stack stability</label>
-<label class="quiz-option"><input name="q4" type="checkbox" value="handling"/> Safe handling and transport needs</label>
-<label class="quiz-option"><input name="q4" type="checkbox" value="repeatable"/> Whether the arrangement can be loaded consistently</label>
-<label class="quiz-option"><input name="q4" type="checkbox" value="areaonly"/> Only the highest area-utilization percentage</label>
-<label class="quiz-option"><input name="q4" type="checkbox" value="requirements"/> Shipment quantity, size, and weight limits</label></fieldset>
-<div class="quiz-actions"><button class="button-primary" data-check="" type="button">Check answer</button><button data-retry="" type="button">Try again</button></div><div aria-live="polite" class="quiz-feedback" hidden="" role="status"></div>
-</section>
-</div><p aria-live="polite" class="quiz-summary" id="quiz-progress">0 of 4 questions answered correctly.</p>
-<p class="footnote">This embedded activity provides practice feedback. It does not submit grades to 360Learning.</p>
-</section><div class="note"><strong>Decision point:</strong> Which result best fits the shipment? Numerical outcomes help narrow the choices, but load support, orientation, safe handling, and repeatable loading still require review.</div><div class="footerline">Cape Pack Cloud Essentials | Greenery Packaging training scenario. This activity models learning decisions and does not run the Cape Pack calculation engine.</div></main><script src="../assets/common.js"></script><script>const solutions={"column": {"id": "column", "short": "Column", "name": "Column Algorithm", "count": 42, "cube": 50.6, "area": 51.0, "prod": "26 \u00d7 42 \u00d7 54 in", "complete": "42 \u00d7 42 \u00d7 59.5 in", "height": 59.5, "gross": "643 lb", "detail": "Baseline Column result. Tallest recorded arrangement and lowest recorded area utilization."}, "layer1": {"id": "layer1", "short": "Layer 1", "name": "Layer Algorithm \u00b7 Solution 1", "count": 42, "cube": 50.6, "area": 88.4, "prod": "40 \u00d7 42 \u00d7 36 in", "complete": "42 \u00d7 42 \u00d7 41.5 in", "height": 41.5, "gross": "643 lb", "detail": "Same 42-case count as Column; 18 in shorter complete load height."}, "layer2": {"id": "layer2", "short": "Layer 2", "name": "Layer Algorithm \u00b7 Solution 2", "count": 37, "cube": 44.9, "area": 88.4, "prod": "40 \u00d7 42 \u00d7 27 in", "complete": "42 \u00d7 42 \u00d7 32.5 in", "height": 32.5, "gross": "573 lb", "detail": "Shortest recorded arrangement, but contains 5 fewer cases than Column or Layer Solution 1."}, "adjusted": {"id": "adjusted", "short": "Adjusted", "name": "Layer Algorithm \u00b7 Adjusted Settings", "count": 42, "cube": 50.6, "area": 95.2, "prod": "40 \u00d7 42 \u00d7 36 in", "complete": "42 \u00d7 42 \u00d7 41.5 in", "height": 41.5, "gross": "643 lb", "detail": "Highest reported area utilization. Multiple calculation settings were adjusted; numerical utilization does not certify stability."}};function pick(id){let x=solutions[id];Object.keys(solutions).forEach(y=>el('c-'+y).setAttribute('aria-pressed',String(y===id)));el('chosen-title').textContent=x.name;el('cases').textContent=x.count;el('area').textContent=x.area.toFixed(1)+'%';el('cube').textContent=x.cube.toFixed(1)+'%';el('height').textContent=x.height.toFixed(1)+' in';el('prod').textContent=x.prod;el('complete').textContent=x.complete;el('gross').textContent=x.gross;el('description').textContent=x.detail;el('bars').innerHTML=Object.values(solutions).map(z=>`<div class="metric"><span>${escaped(z.short)}</span><div class="bar ${z.id===id?'alt':''}" role="img" aria-label="${escaped(z.name)}: ${z.area} percent area utilization"><span style="width:${z.area}%"></span></div><strong>${z.area.toFixed(1)}%</strong></div>`).join('');}el('solution-tbody').innerHTML=Object.values(solutions).map(z=>`<tr><th scope="row">${escaped(z.name)}</th><td class="num">${z.count}</td><td class="num">${z.area.toFixed(1)}%</td><td class="num">${z.cube.toFixed(1)}%</td><td class="num">${z.height.toFixed(1)} in</td><td class="num">${escaped(z.gross)}</td></tr>`).join('');pick('column');</script><script>
-const exerciseFeedback={
- q1:{correct:"Correct. Layer Algorithm, Solution 2 has the shortest complete load height at 32.5 in. It carries 37 cases, fewer than the 42-case arrangements.",incorrect:"Compare the complete load heights in the table. One result is 32.5 in, shorter than the other three."},
- q2:{correct:"Correct. Column, Layer Solution 1, and Layer with Adjusted Settings each contain 42 cases. Layer Solution 2 contains 37 cases.",incorrect:"There are three matching results with 42 cases. Choose all three and exclude the 37-case result."},
- q3:{correct:"Correct. Layer Algorithm with Adjusted Settings reports 95.2% area utilization, the highest of the four results. That figure alone doesn't establish a preferred loading arrangement.",incorrect:"Look for the highest percentage in the Area Used column. It is above 95%."},
- q4:{correct:"Correct. Check support and stability, safe handling, repeatability, and shipment limits together. High utilization by itself is not sufficient to approve a load.",incorrect:"Select all practical evaluation factors. Do not select the option that relies only on the area-utilization percentage."}
-};
-const quizPassed=new Set();
-document.querySelectorAll('[data-quiz]').forEach(card=>{
- const id=card.dataset.quiz;
- const feedback=card.querySelector('.quiz-feedback');
- const inputs=[...card.querySelectorAll('input')];
- const check=card.querySelector('[data-check]');
- const retry=card.querySelector('[data-retry]');
- check.addEventListener('click',()=>{
-  const chosen=inputs.filter(input=>input.checked).map(input=>input.value).sort();
-  if(chosen.length===0){feedback.hidden=false;feedback.className='quiz-feedback';feedback.textContent='Select at least one answer, then check your response.';return;}
-  const expected=card.dataset.correct.split(',').sort();
-  const passed=chosen.length===expected.length&&chosen.every((value,index)=>value===expected[index]);
-  feedback.hidden=false;
-  feedback.className='quiz-feedback '+(passed?'correct':'incorrect');
-  feedback.textContent=exerciseFeedback[id][passed?'correct':'incorrect'];
-  if(passed){quizPassed.add(id);inputs.forEach(input=>input.disabled=true);check.disabled=true;}
-  document.getElementById('quiz-progress').textContent=quizPassed.size+' of 4 questions answered correctly.';
- });
- retry.addEventListener('click',()=>{
-  inputs.forEach(input=>{input.checked=false;input.disabled=false;});
-  check.disabled=false;feedback.hidden=true;feedback.textContent='';feedback.className='quiz-feedback';
-  quizPassed.delete(id);document.getElementById('quiz-progress').textContent=quizPassed.size+' of 4 questions answered correctly.';
- });
-});
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Calculated Solutions | Cape Pack Cloud</title>
+<style>
+:root{--ink:#24303a;--muted:#52616c;--blue:#143FD8;--line:#CDD4DB;--green:#A6C044;--bg:#F4F6F8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:14px/1.42 'Plus Jakarta Sans',Arial,sans-serif}button{font:inherit;cursor:pointer}
+.frame{max-width:1240px;margin:0 auto;padding:12px 15px 15px}.top{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:11px}.top h1{font-size:21px;letter-spacing:-.02em;margin:0}.eyebrow{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}.top p{font-size:12px;color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);gap:14px;align-items:start}.card{border:1px solid var(--line);border-radius:10px;background:white;min-width:0}.cardhead{padding:10px 13px;border-bottom:1px solid var(--line);background:#F8F9FA;border-radius:10px 10px 0 0}.cardhead h2{margin:0;font-size:15px}.cardhead p{margin:3px 0 0;color:var(--muted);font-size:12px}.cardbody{padding:11px 13px}
+table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.28;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #e0e5e8;text-align:left;padding:10px 7px}th{background:#F0F2F4;font-size:11px}td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover{background:#EEF3FF}tbody tr.is-selected{background:#E5ECFF}tbody tr.is-selected td:first-child{box-shadow:inset 3px 0 var(--blue)}tbody tr:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}tbody td:first-child{font-weight:650}.rowlabel{font-size:11px;color:var(--muted);display:block;font-weight:400}.tablewrap{overflow-x:auto}
+.detail{background:#F5F7F9;border:1px solid #DAE0E5;border-radius:8px;margin-top:11px;padding:10px 12px}.detailtitle{display:flex;align-items:center;justify-content:space-between;gap:10px}.detailtitle strong{font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}.metric{background:#fff;border:1px solid #dfe4e8;border-radius:6px;padding:6px 8px}.metric span{color:var(--muted);font-size:11px;display:block}.metric strong{font-size:13px;font-weight:750}.interpret{font-size:12px;color:var(--muted);margin:6px 0 0}.data-note{font-size:11px;color:var(--muted);margin:9px 0 0}
+.q-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 10px}.q-nav button{border:1px solid var(--line);border-radius:7px;background:#fff;padding:6px 9px;font-size:12px;font-weight:700;min-width:35px}.q-nav button[aria-current=step]{background:var(--blue);color:#fff;border-color:var(--blue)}.q-nav button.passed:not([aria-current]){border-color:#849e39;background:#F0F5DE}.q-progress{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.question h3{font-size:16px;line-height:1.3;margin:6px 0}.instruction{font-size:12px;color:var(--muted);margin:2px 0 10px}.options{display:grid;gap:7px}.answer{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:7px;border:1px solid #bfcad2;cursor:pointer;background:#fff;font-size:13px}.answer:hover{background:#F3F6FA}.answer:has(input:checked){background:#E5ECFF;border-color:var(--blue)}.answer input{accent-color:var(--blue);margin:3px 0 0;flex:none;width:16px;height:16px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.actions button{padding:8px 12px;border-radius:7px;border:1px solid #B0BAC4;font-weight:700;min-height:37px;background:white}.actions .primary{background:var(--blue);border-color:var(--blue);color:#fff}.actions button:disabled{opacity:.5;cursor:default}.feedback{margin-top:10px;padding:9px 11px;background:#F1F5FF;border-left:4px solid var(--blue);font-size:12px;border-radius:5px}.feedback.good{background:#F2F6E6;border-color:#708f2e}.feedback.no{background:#FFF4EA;border-color:#BA651F}.feedback[hidden]{display:none}.footer{font-size:11px;color:var(--muted);margin:12px 2px 0}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(min-width:901px){.layout>.card{min-height:495px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.frame{padding:12px}.top{display:block}.top p{margin-top:4px}}@media(max-width:520px){th,td{padding:8px 5px;font-size:11px}.top h1{font-size:19px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rowlabel{display:none}}
+</style></head>
+<body><main class="frame">
+<header class="top"><div><div class="eyebrow">Greenery Packaging · Interactive Exercise</div><h1>Compare Calculated Solutions</h1></div><p>Use the results to answer four questions.</p></header>
+<div class="layout">
+<section class="card" aria-label="Recorded calculation results"><div class="cardhead"><h2>Four Recorded Arrangements</h2><p>Choose a row to inspect its full measurements.</p></div><div class="cardbody"><div class="tablewrap"><table><thead><tr><th scope="col">Result</th><th scope="col">Cases</th><th scope="col">Cube</th><th scope="col">Area</th><th scope="col">Height</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="detail" aria-live="polite"><div class="detailtitle"><strong id="detail-name">Column Algorithm</strong><span class="eyebrow">Selected result</span></div><div class="metrics"><div class="metric"><span>Product dimensions</span><strong id="product"></strong></div><div class="metric"><span>Complete load</span><strong id="complete"></strong></div><div class="metric"><span>Reported gross</span><strong id="gross"></strong></div></div><p class="interpret" id="interpret"></p></div>
+<p class="data-note">Recorded Cape Pack outputs. Higher utilization does not confirm load stability or suitability.</p></div></section>
+<section class="card" aria-label="Evaluate the differences"><div class="cardhead"><h2>Evaluate the Differences</h2><p>Answer one question at a time, while keeping the results in view.</p></div><div class="cardbody"><nav aria-label="Question navigation" class="q-nav" id="qnav"></nav><div class="question"><h3 id="qtitle"></h3><p id="qhint" class="instruction"></p><div id="options" class="options" role="group" aria-label="Answer choices"></div><div class="actions"><button id="check" class="primary" type="button">Check answer</button><button id="retry" type="button">Try again</button><button id="next" type="button">Next question →</button></div><div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div></div></div></section>
+</div><p class="footer">This embedded practice provides immediate feedback but does not submit grades to 360Learning. Consider load stability, safe handling, and repeatability before selecting an arrangement.</p>
+</main><script>
+'use strict';
+const results=[
+{id:'column',name:'Column Algorithm',count:42,cube:50.6,area:51.0,height:59.5,product:'26 × 42 × 54 in',complete:'42 × 42 × 59.5 in',gross:'643 lb',detail:'Tallest arrangement; lowest reported area utilization.'},
+{id:'layer1',name:'Layer Algorithm, Solution 1',count:42,cube:50.6,area:88.4,height:41.5,product:'40 × 42 × 36 in',complete:'42 × 42 × 41.5 in',gross:'643 lb',detail:'Contains 42 cases and is 18 in shorter than the Column result.'},
+{id:'layer2',name:'Layer Algorithm, Solution 2',count:37,cube:44.9,area:88.4,height:32.5,product:'40 × 42 × 27 in',complete:'42 × 42 × 32.5 in',gross:'573 lb',detail:'Shortest recorded arrangement; holds five fewer cases than the 42-case arrangements.'},
+{id:'adjusted',name:'Layer Algorithm, Adjusted Settings',count:42,cube:50.6,area:95.2,height:41.5,product:'40 × 42 × 36 in',complete:'42 × 42 × 41.5 in',gross:'643 lb',detail:'Highest reported area utilization. The settings changed; stability still requires review.'}
+];
+const questions=[
+{title:'Which arrangement is the shortest?',multi:false,options:[['column','Column Algorithm'],['layer1','Layer Algorithm, Solution 1'],['layer2','Layer Algorithm, Solution 2'],['adjusted','Layer Algorithm, Adjusted Settings']],right:['layer2'],yes:'Correct. Layer Solution 2 is 32.5 in high, but carries only 37 cases.',no:'Compare the Height column. The lowest height is 32.5 in.'},
+{title:'Which arrangements contain the same number of cases?',multi:true,options:[['column','Column Algorithm'],['layer1','Layer Algorithm, Solution 1'],['layer2','Layer Algorithm, Solution 2'],['adjusted','Layer Algorithm, Adjusted Settings']],right:['column','layer1','adjusted'],yes:'Correct. Three arrangements hold 42 cases; Layer Solution 2 holds 37.',no:'Find the three arrangements showing 42 in the Cases column.'},
+{title:'Which arrangement reports the greatest area utilization?',multi:false,options:[['column','Column Algorithm'],['layer1','Layer Algorithm, Solution 1'],['layer2','Layer Algorithm, Solution 2'],['adjusted','Layer Algorithm, Adjusted Settings']],right:['adjusted'],yes:'Correct. Adjusted Settings reports 95.2% area utilization. That does not establish stability.',no:'Check the Area column for the largest percentage.'},
+{title:'What should be reviewed before choosing a load?',multi:true,options:[['support','Package support and stack stability'],['handling','Safe handling and transportation'],['repeat','Consistent, repeatable loading'],['only','Only the highest area utilization'],['limits','Quantity, size, and weight requirements']],right:['support','handling','repeat','limits'],yes:'Correct. Review stability, handling, repeatability, and shipping limits together.',no:'Select the practical checks and requirements, not the choice based only on area utilization.'}
+];
+let selectedResult='column',current=0,answers=questions.map(()=>[]),passed=new Set(),feedbacks=questions.map(()=>null);
+const $=id=>document.getElementById(id);
+function selectResult(id){selectedResult=id;const x=results.find(a=>a.id===id);$('detail-name').textContent=x.name;$('product').textContent=x.product;$('complete').textContent=x.complete;$('gross').textContent=x.gross;$('interpret').textContent=x.detail;document.querySelectorAll('#rows tr').forEach(tr=>{const active=tr.dataset.id===id;tr.classList.toggle('is-selected',active);tr.setAttribute('aria-selected',String(active));});}
+function showQuestion(){const q=questions[current];$('qtitle').textContent=`${current+1}. ${q.title}`;$('qhint').textContent=q.multi?'Select all that apply.':'Select one answer.';$('options').replaceChildren();q.options.forEach(([value,label])=>{const el=document.createElement('label');el.className='answer';const i=document.createElement('input');i.type=q.multi?'checkbox':'radio';i.name='answer';i.value=value;i.checked=answers[current].includes(value);i.disabled=passed.has(current);i.addEventListener('change',()=>{if(q.multi){answers[current]=Array.from(document.querySelectorAll('#options input:checked')).map(el=>el.value)}else{answers[current]=[value]}feedbacks[current]=null;renderFeedback();});el.append(i,document.createTextNode(label));$('options').append(el)});$('check').disabled=passed.has(current);$('next').textContent=current===questions.length-1?'Back to question 1 ↻':'Next question →';renderFeedback();renderNav();}
+function renderFeedback(){const val=feedbacks[current];$('feedback').hidden=!val;if(val){$('feedback').className='feedback '+(val.correct?'good':'no');$('feedback').textContent=val.text;}}
+function renderNav(){const nav=$('qnav');nav.replaceChildren();questions.forEach((q,i)=>{const b=document.createElement('button');b.textContent=passed.has(i)?`✓ ${i+1}`:`${i+1}`;b.type='button';b.classList.toggle('passed',passed.has(i));if(i===current)b.setAttribute('aria-current','step');b.setAttribute('aria-label',`Question ${i+1}${passed.has(i)?', correct':''}`);b.addEventListener('click',()=>{current=i;showQuestion()});nav.append(b)});const count=document.createElement('span');count.className='q-progress';count.textContent=`${passed.size} of 4 correct`;nav.append(count);}
+$('check').addEventListener('click',()=>{const q=questions[current];if(!answers[current].length){feedbacks[current]={correct:false,text:'Select at least one answer before checking.'};renderFeedback();return;}const a=[...answers[current]].sort(),b=[...q.right].sort();const ok=JSON.stringify(a)===JSON.stringify(b);feedbacks[current]={correct:ok,text:ok?q.yes:q.no};if(ok){passed.add(current);showQuestion()}else renderFeedback();renderNav()});
+$('retry').addEventListener('click',()=>{passed.delete(current);answers[current]=[];feedbacks[current]=null;showQuestion()});$('next').addEventListener('click',()=>{current=(current+1)%questions.length;showQuestion()});
+const rows=$('rows');results.forEach(x=>{const tr=document.createElement('tr');tr.dataset.id=x.id;tr.tabIndex=0;tr.setAttribute('role','button');tr.setAttribute('aria-label',`Show details for ${x.name}`);const cells=[x.name,String(x.count),`${x.cube.toFixed(1)}%`,`${x.area.toFixed(1)}%`,`${x.height.toFixed(1)} in`];cells.forEach((str,i)=>{const el=document.createElement(i===0?'th':'td');if(i===0)el.scope='row';el.textContent=str;tr.append(el)});tr.addEventListener('click',()=>selectResult(x.id));tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectResult(x.id)}});rows.append(tr)});selectResult('column');showQuestion();
 </script></body></html>
