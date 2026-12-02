@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta content="width=device-width,initial-scale=1" name="viewport"/><meta charset="utf-8"/><link href="../assets/style.css" rel="stylesheet"/><title>Compare Calculated Solutions | Cape Pack Cloud</title><style>
+.quiz-intro{margin-top:4px;color:var(--muted)}
+.quiz-grid{display:grid;gap:15px;margin:13px 0 22px}
+.quiz-card{border:1px solid var(--edge);border-radius:12px;padding:18px;background:#fff}
+.quiz-card fieldset{border:0;padding:0;margin:0;min-width:0}
+.quiz-card legend{font-size:16px;font-weight:750;line-height:1.4;margin-bottom:4px}
+.quiz-card .q-instruction{font-size:13px;color:var(--muted);margin:4px 0 12px}
+.quiz-option{display:flex;gap:10px;align-items:flex-start;border:1px solid #BAC5CD;border-radius:9px;padding:10px 12px;margin:8px 0;cursor:pointer;font-weight:500}
+.quiz-option:hover{background:#F3F6FA}
+.quiz-option:has(input:checked){background:#E5ECFF;border-color:var(--blue)}
+.quiz-option input{accent-color:var(--blue);margin:4px 0 0;min-width:16px;min-height:16px}
+.quiz-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
+.quiz-feedback{margin-top:12px;padding:11px 14px;border-left:4px solid var(--blue);background:#F2F5FF;border-radius:6px}
+.quiz-feedback.correct{border-left-color:#63830a;background:#F2F6E5}
+.quiz-feedback.incorrect{border-left-color:#B45D1A;background:#FFF4EC}
+.quiz-feedback[hidden]{display:none}
+.quiz-summary{margin:12px 0 20px;font-weight:700}
+@media(max-width:650px){.quiz-card{padding:13px}}
+</style></head><body><main class="shell"><div class="eyebrow">Interactive solution comparison</div><h1 class="page-title">Compare Calculated Solutions</h1><p class="lead">Explore the four recorded results and use the numbers as evidence, not as a substitute for reviewing physical loadability.</p><div aria-label="Select a calculated solution" class="controls"><button id="c-column" onclick="pick('column')">Column</button><button id="c-layer1" onclick="pick('layer1')">Layer · Solution 1</button><button id="c-layer2" onclick="pick('layer2')">Layer · Solution 2</button><button id="c-adjusted" onclick="pick('adjusted')">Layer · Adjusted</button></div><div class="panel"><h2 aria-live="polite" class="card-title" id="chosen-title"></h2><div class="kpi-grid"><div class="kpi"><span>Cases</span><strong id="cases"></strong></div><div class="kpi"><span>Area used</span><strong id="area"></strong></div><div class="kpi"><span>Cube used</span><strong id="cube"></strong></div><div class="kpi"><span>Complete load height</span><strong id="height"></strong></div></div><div class="row"><div class="panel flex soft"><h3 class="card-title">Measurements</h3><p><strong>Product dimensions:</strong> <span id="prod"></span></p><p><strong>Complete load dimensions:</strong> <span id="complete"></span></p><p><strong>Reported gross weight:</strong> <span id="gross"></span></p></div><div class="panel flex soft"><h3 class="card-title">How to interpret this result</h3><p aria-live="polite" id="description"></p></div></div></div><h2 class="section-title">Compare area utilization</h2><div class="panel"><div id="bars"></div><p class="footnote">The area percentages shown are the outputs reported in the recorded analysis. They are not safety ratings.</p></div><h2 class="section-title">All recorded solutions</h2><div class="panel table-scroll"><table><caption class="sr-only">Four recorded mixed-product calculation results</caption><thead><tr><th scope="col">Result</th><th scope="col">Cases</th><th scope="col">Area used</th><th scope="col">Cube used</th><th scope="col">Height</th><th scope="col">Gross</th></tr></thead><tbody id="solution-tbody"></tbody></table></div><section aria-labelledby="quiz-heading" id="evaluate-differences">
+<h2 class="section-title" id="quiz-heading">Evaluate the Differences</h2>
+<p class="quiz-intro">Use the results above to answer these four questions. Choose your answer, then select <strong>Check answer</strong> to receive feedback. You can retry any question.</p>
+<div class="quiz-grid">
+<section class="quiz-card" data-correct="layer2" data-quiz="q1">
+<fieldset><legend>1. Which arrangement is the shortest?</legend>
+<p class="q-instruction">Select one answer.</p>
+<label class="quiz-option"><input name="q1" type="radio" value="column"/> Column Algorithm</label>
+<label class="quiz-option"><input name="q1" type="radio" value="layer1"/> Layer Algorithm, Solution 1</label>
+<label class="quiz-option"><input name="q1" type="radio" value="layer2"/> Layer Algorithm, Solution 2</label>
+<label class="quiz-option"><input name="q1" type="radio" value="adjusted"/> Layer Algorithm, Adjusted Settings</label></fieldset>
+<div class="quiz-actions"><button class="button-primary" data-check="" type="button">Check answer</button><button data-retry="" type="button">Try again</button></div><div aria-live="polite" class="quiz-feedback" hidden="" role="status"></div>
+</section>
+<section class="quiz-card" data-correct="column,layer1,adjusted" data-quiz="q2">
+<fieldset><legend>2. Which arrangements contain the same number of cases?</legend>
+<p class="q-instruction">Select all that apply.</p>
+<label class="quiz-option"><input name="q2" type="checkbox" value="column"/> Column Algorithm</label>
+<label class="quiz-option"><input name="q2" type="checkbox" value="layer1"/> Layer Algorithm, Solution 1</label>
+<label class="quiz-option"><input name="q2" type="checkbox" value="layer2"/> Layer Algorithm, Solution 2</label>
+<label class="quiz-option"><input name="q2" type="checkbox" value="adjusted"/> Layer Algorithm, Adjusted Settings</label></fieldset>
+<div class="quiz-actions"><button class="button-primary" data-check="" type="button">Check answer</button><button data-retry="" type="button">Try again</button></div><div aria-live="polite" class="quiz-feedback" hidden="" role="status"></div>
+</section>
+<section class="quiz-card" data-correct="adjusted" data-quiz="q3">
+<fieldset><legend>3. Which arrangement has the greatest reported area utilization?</legend>
+<p class="q-instruction">Select one answer.</p>
+<label class="quiz-option"><input name="q3" type="radio" value="column"/> Column Algorithm</label>
+<label class="quiz-option"><input name="q3" type="radio" value="layer1"/> Layer Algorithm, Solution 1</label>
+<label class="quiz-option"><input name="q3" type="radio" value="layer2"/> Layer Algorithm, Solution 2</label>
+<label class="quiz-option"><input name="q3" type="radio" value="adjusted"/> Layer Algorithm, Adjusted Settings</label></fieldset>
+<div class="quiz-actions"><button class="button-primary" data-check="" type="button">Check answer</button><button data-retry="" type="button">Try again</button></div><div aria-live="polite" class="quiz-feedback" hidden="" role="status"></div>
+</section>
+<section class="quiz-card" data-correct="support,handling,repeatable,requirements" data-quiz="q4">
+<fieldset><legend>4. What should be reviewed before selecting a load for real-world use?</legend>
+<p class="q-instruction">Select all that apply.</p>
+<label class="quiz-option"><input name="q4" type="checkbox" value="support"/> Package support and stack stability</label>
+<label class="quiz-option"><input name="q4" type="checkbox" value="handling"/> Safe handling and transport needs</label>
+<label class="quiz-option"><input name="q4" type="checkbox" value="repeatable"/> Whether the arrangement can be loaded consistently</label>
+<label class="quiz-option"><input name="q4" type="checkbox" value="areaonly"/> Only the highest area-utilization percentage</label>
+<label class="quiz-option"><input name="q4" type="checkbox" value="requirements"/> Shipment quantity, size, and weight limits</label></fieldset>
+<div class="quiz-actions"><button class="button-primary" data-check="" type="button">Check answer</button><button data-retry="" type="button">Try again</button></div><div aria-live="polite" class="quiz-feedback" hidden="" role="status"></div>
+</section>
+</div><p aria-live="polite" class="quiz-summary" id="quiz-progress">0 of 4 questions answered correctly.</p>
+<p class="footnote">This embedded activity provides practice feedback. It does not submit grades to 360Learning.</p>
+</section><div class="note"><strong>Decision point:</strong> Which result best fits the shipment? Numerical outcomes help narrow the choices, but load support, orientation, safe handling, and repeatable loading still require review.</div><div class="footerline">Cape Pack Cloud Essentials | Greenery Packaging training scenario. This activity models learning decisions and does not run the Cape Pack calculation engine.</div></main><script src="../assets/common.js"></script><script>const solutions={"column": {"id": "column", "short": "Column", "name": "Column Algorithm", "count": 42, "cube": 50.6, "area": 51.0, "prod": "26 \u00d7 42 \u00d7 54 in", "complete": "42 \u00d7 42 \u00d7 59.5 in", "height": 59.5, "gross": "643 lb", "detail": "Baseline Column result. Tallest recorded arrangement and lowest recorded area utilization."}, "layer1": {"id": "layer1", "short": "Layer 1", "name": "Layer Algorithm \u00b7 Solution 1", "count": 42, "cube": 50.6, "area": 88.4, "prod": "40 \u00d7 42 \u00d7 36 in", "complete": "42 \u00d7 42 \u00d7 41.5 in", "height": 41.5, "gross": "643 lb", "detail": "Same 42-case count as Column; 18 in shorter complete load height."}, "layer2": {"id": "layer2", "short": "Layer 2", "name": "Layer Algorithm \u00b7 Solution 2", "count": 37, "cube": 44.9, "area": 88.4, "prod": "40 \u00d7 42 \u00d7 27 in", "complete": "42 \u00d7 42 \u00d7 32.5 in", "height": 32.5, "gross": "573 lb", "detail": "Shortest recorded arrangement, but contains 5 fewer cases than Column or Layer Solution 1."}, "adjusted": {"id": "adjusted", "short": "Adjusted", "name": "Layer Algorithm \u00b7 Adjusted Settings", "count": 42, "cube": 50.6, "area": 95.2, "prod": "40 \u00d7 42 \u00d7 36 in", "complete": "42 \u00d7 42 \u00d7 41.5 in", "height": 41.5, "gross": "643 lb", "detail": "Highest reported area utilization. Multiple calculation settings were adjusted; numerical utilization does not certify stability."}};function pick(id){let x=solutions[id];Object.keys(solutions).forEach(y=>el('c-'+y).setAttribute('aria-pressed',String(y===id)));el('chosen-title').textContent=x.name;el('cases').textContent=x.count;el('area').textContent=x.area.toFixed(1)+'%';el('cube').textContent=x.cube.toFixed(1)+'%';el('height').textContent=x.height.toFixed(1)+' in';el('prod').textContent=x.prod;el('complete').textContent=x.complete;el('gross').textContent=x.gross;el('description').textContent=x.detail;el('bars').innerHTML=Object.values(solutions).map(z=>`<div class="metric"><span>${escaped(z.short)}</span><div class="bar ${z.id===id?'alt':''}" role="img" aria-label="${escaped(z.name)}: ${z.area} percent area utilization"><span style="width:${z.area}%"></span></div><strong>${z.area.toFixed(1)}%</strong></div>`).join('');}el('solution-tbody').innerHTML=Object.values(solutions).map(z=>`<tr><th scope="row">${escaped(z.name)}</th><td class="num">${z.count}</td><td class="num">${z.area.toFixed(1)}%</td><td class="num">${z.cube.toFixed(1)}%</td><td class="num">${z.height.toFixed(1)} in</td><td class="num">${escaped(z.gross)}</td></tr>`).join('');pick('column');</script><script>
+const exerciseFeedback={
+ q1:{correct:"Correct. Layer Algorithm, Solution 2 has the shortest complete load height at 32.5 in. It carries 37 cases, fewer than the 42-case arrangements.",incorrect:"Compare the complete load heights in the table. One result is 32.5 in, shorter than the other three."},
+ q2:{correct:"Correct. Column, Layer Solution 1, and Layer with Adjusted Settings each contain 42 cases. Layer Solution 2 contains 37 cases.",incorrect:"There are three matching results with 42 cases. Choose all three and exclude the 37-case result."},
+ q3:{correct:"Correct. Layer Algorithm with Adjusted Settings reports 95.2% area utilization, the highest of the four results. That figure alone doesn't establish a preferred loading arrangement.",incorrect:"Look for the highest percentage in the Area Used column. It is above 95%."},
+ q4:{correct:"Correct. Check support and stability, safe handling, repeatability, and shipment limits together. High utilization by itself is not sufficient to approve a load.",incorrect:"Select all practical evaluation factors. Do not select the option that relies only on the area-utilization percentage."}
+};
+const quizPassed=new Set();
+document.querySelectorAll('[data-quiz]').forEach(card=>{
+ const id=card.dataset.quiz;
+ const feedback=card.querySelector('.quiz-feedback');
+ const inputs=[...card.querySelectorAll('input')];
+ const check=card.querySelector('[data-check]');
+ const retry=card.querySelector('[data-retry]');
+ check.addEventListener('click',()=>{
+  const chosen=inputs.filter(input=>input.checked).map(input=>input.value).sort();
+  if(chosen.length===0){feedback.hidden=false;feedback.className='quiz-feedback';feedback.textContent='Select at least one answer, then check your response.';return;}
+  const expected=card.dataset.correct.split(',').sort();
+  const passed=chosen.length===expected.length&&chosen.every((value,index)=>value===expected[index]);
+  feedback.hidden=false;
+  feedback.className='quiz-feedback '+(passed?'correct':'incorrect');
+  feedback.textContent=exerciseFeedback[id][passed?'correct':'incorrect'];
+  if(passed){quizPassed.add(id);inputs.forEach(input=>input.disabled=true);check.disabled=true;}
+  document.getElementById('quiz-progress').textContent=quizPassed.size+' of 4 questions answered correctly.';
+ });
+ retry.addEventListener('click',()=>{
+  inputs.forEach(input=>{input.checked=false;input.disabled=false;});
+  check.disabled=false;feedback.hidden=true;feedback.textContent='';feedback.className='quiz-feedback';
+  quizPassed.delete(id);document.getElementById('quiz-progress').textContent=quizPassed.size+' of 4 questions answered correctly.';
+ });
+});
+</script></body></html>
